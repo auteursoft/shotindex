@@ -1,0 +1,12 @@
+Heading
+FIELD_DELIM	TABS
+VIDEO_FORMAT	1080
+AUDIO_FORMAT	48khz
+FPS	59.94
+
+Column
+Name	Tracks	Start	End	Source File	Shot Category	Shot Kind	Story Beat	Shot Scale	People	Setting	Sound	Motion	Light	Keywords	Event	Clock Time	Cam	Capture FPS	Gamma	Audio QC	Flags	Comments
+
+Data
+C0002.01 music	VA1A2	15:31:00;02	15:31:38;00	C0002.MP4	music	music					music	subject-motion	normal		D1-E02 15:30-15:32	2026-06-13 15:31:00	A7R V		rec709		high frame rate	
+C0002.02 speech	VA1A2	15:31:38;00	15:31:50;01	C0002.MP4	speech	speech					speech	subject-motion	normal		D1-E02 15:30-15:32	2026-06-13 15:31:00	A7R V		rec709		high frame rate	

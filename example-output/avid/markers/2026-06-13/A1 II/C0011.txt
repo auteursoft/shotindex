@@ -1,0 +1,1 @@
+shotindex	17:40:00:00	V1	yellow	crowd | sound: crowd | camera-move	1		yellow

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shot index</title>
+<style>
+:root { --bg:#15171a; --panel:#1e2125; --line:#2c3036; --text:#e6e8eb; --dim:#9aa1ab; --accent:#6cb4ff; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:14px/1.4 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+header { position:sticky; top:0; z-index:5; background:var(--panel); border-bottom:1px solid var(--line); padding:10px 16px; }
+h1 { font-size:16px; margin:0 12px 0 0; display:inline-block; }
+#stats { color:var(--dim); }
+.row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px; }
+input[type=search] { background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 10px; width:280px; font:inherit; }
+select, button { background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 8px; font:inherit; }
+button { cursor:pointer; }
+button:hover { border-color:var(--accent); }
+main { padding:12px 16px 80px; }
+.group { margin:18px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); display:flex; gap:12px; align-items:baseline; flex-wrap:wrap; }
+.group h2 { font-size:15px; margin:0; }
+.group span { color:var(--dim); font-size:13px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:10px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:8px; overflow:hidden; position:relative; }
+.card.picked { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+.card img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; background:#000; }
+.card .noimg { width:100%; aspect-ratio:16/9; background:#000; }
+.body { padding:8px 10px 10px; }
+.badge { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; font-weight:600; color:#111; }
+.name { font-weight:600; margin-top:4px; word-break:break-all; }
+.tc { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:12.5px; cursor:pointer; }
+.tc:hover { color:var(--accent); }
+.meta, .desc { color:var(--dim); font-size:12.5px; margin-top:3px; }
+.desc { color:var(--text); }
+.flag { color:#ffb86c; }
+.star { position:absolute; top:6px; right:6px; background:rgba(0,0,0,.6); border:none; border-radius:50%; width:30px; height:30px; font-size:16px; color:#fff; }
+.card.picked .star { color:#ffd866; }
+#toast { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); background:#000; border:1px solid var(--line); padding:8px 14px; border-radius:8px; opacity:0; transition:opacity .2s; pointer-events:none; }
+#toast.on { opacity:1; }
+#picks { color:var(--dim); }
+.warn { color:#ff8f8f; font-size:12.5px; }
+details { margin-top:8px; color:var(--dim); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Shot index</h1><span id="stats"></span>
+  <div class="row">
+    <input type="search" id="q" placeholder="Search clip, description, keywords…">
+    <select id="f-day"></select><select id="f-event"></select><select id="f-cam"></select>
+    <select id="f-cat"></select><select id="f-audio"></select><select id="f-scale"></select>
+    <select id="f-motion"></select><select id="f-light"></select>
+    <select id="groupby">
+      <option value="event">Group by event (story order)</option>
+      <option value="cat">Group by category</option>
+      <option value="clip">Group by clip</option>
+    </select>
+    <button id="reset">Reset</button>
+  </div>
+  <div class="row">
+    <span id="picks">No shots picked. Star shots to build a selects list.</span>
+    <button id="dl-ale">Download picks as ALE</button>
+    <button id="dl-txt">Download picks as text</button>
+    <button id="clear">Clear picks</button>
+  </div>
+</header>
+<main id="main"></main>
+<div id="toast"></div>
+<script id="data" type="application/json">{"tool":"shotindex","version":"0.1.0","generated":"2026-12-20T16:17:46.710651548Z","roots":["/tmp/cards2"],"clips":[{"id":"be203823df","name":"C0001","source_file":"C0001.MP4","path":"/tmp/cards2/Wedding_A/A7RV_card/PRIVATE/M4ROOT/CLIP/C0001.MP4","rel_path":"Wedding_A/A7RV_card/PRIVATE/M4ROOT/CLIP/C0001.MP4","root":"/tmp/cards2","size":37519247,"mod_time":1797783381,"camera":"A7R V","camera_model":"ILCE-7RM5","serial":"5005678","container":"mov","video_codec":"h264 (Constrained Baseline)","width":1280,"height":720,"pix_fmt":"yuv420p","rate":{"num":24000,"den":1001},"fps":"23.976","gamma":"s-log3-cine","gamut":"rec709","log_gamma":true,"duration":21.980292,"frames":527,"start_tc":"14:05:10:00","end_tc":"14:05:31:23","tc_base":24,"drop_frame":false,"tc_source":"embedded","created":"2026-06-13T14:05:10-05:00","created_source":"sidecar","audio_streams":1,"audio_channels":2,"sidecar":"/tmp/cards2/Wedding_A/A7RV_card/PRIVATE/M4ROOT/CLIP/C0001M01.XML","proxy":"/tmp/cards2/Wedding_A/A7RV_card/PRIVATE/M4ROOT/SUB/C0001S03.MP4","day":"2026-06-13","event_id":"D1-E01","audio_qc":[{"channel":1,"peak_db":-52.1,"rms_db":-66.1,"floor_db":-67.2,"clip_runs":0,"hum_db":-0.2,"hum_hz":0,"rumble_pct":30.8,"dead":false},{"channel":2,"peak_db":-52.1,"rms_db":-66.1,"floor_db":-67.2,"clip_runs":0,"hum_db":-0.2,"hum_hz":0,"rumble_pct":30.8,"dead":false}],"segments":[{"index":1,"start":0,"end":21.980292,"start_tc":"14:05:10:00","end_tc":"14:05:31:23","category":"b-roll","kind":"b-roll","audio":"silent","motion":"subject-motion","light":"bright","audio_mix":{"silent":1},"faces":0,"thumb":"frames/be203823df/f000020.jpg","thumb_time":12.5125}],"warnings":["audio checks were made on the camera proxy's compressed audio; rerun with --audio-source original for exact figures"]},{"id":"80aa088577","name":"A001C001_260613AB","source_file":"A001C001_260613AB.MXF","path":"/tmp/cards2/Wedding_A/FX6_card/XDROOT/Clip/A001C001_260613AB.MXF","rel_path":"Wedding_A/FX6_card/XDROOT/Clip/A001C001_260613AB.MXF","root":"/tmp/cards2","size":92501694,"mod_time":1797783368,"camera":"FX6","camera_model":"ILME-FX6V","serial":"4001234","container":"mxf","video_codec":"h264 (High 4:2:2 Intra)","width":1280,"height":720,"pix_fmt":"yuv422p10le","rate":{"num":24000,"den":1001},"fps":"23.976","gamma":"s-cinetone","gamut":"rec709","duration":125.500375,"frames":3009,"start_tc":"15:30:00:00","end_tc":"15:32:05:09","tc_base":24,"drop_frame":false,"tc_source":"embedded","created":"2026-06-13T15:30:00-05:00","created_source":"sidecar","audio_streams":4,"audio_channels":4,"sidecar":"/tmp/cards2/Wedding_A/FX6_card/XDROOT/Clip/A001C001_260613ABM01.XML","proxy":"/tmp/cards2/Wedding_A/FX6_card/XDROOT/Sub/A001C001_260613ABS03.MP4","day":"2026-06-13","event_id":"D1-E02","audio_qc":[{"channel":1,"peak_db":-3.8,"rms_db":-21.5,"floor_db":-41.7,"clip_runs":0,"hum_db":-6.6,"hum_hz":0,"rumble_pct":18.6,"dead":false}],"segments":[{"index":1,"start":0,"end":38,"start_tc":"15:30:00:00","end_tc":"15:30:37:23","category":"music","kind":"music","audio":"music","motion":"static","light":"normal","audio_mix":{"mixed":0.03,"music":0.97},"faces":0,"thumb":"frames/80aa088577/f000030.jpg","thumb_time":18.7688},{"index":2,"start":38,"end":83,"start_tc":"15:30:37:23","end_tc":"15:31:22:22","category":"speech","kind":"speech","audio":"speech","motion":"static","light":"normal","audio_mix":{"crowd":0.02,"speech":0.98},"faces":0,"thumb":"frames/80aa088577/f000100.jpg","thumb_time":62.5625},{"index":3,"start":83,"end":94,"start_tc":"15:31:22:22","end_tc":"15:31:33:21","category":"crowd","kind":"crowd","audio":"crowd","motion":"static","light":"normal","audio_mix":{"crowd":1},"faces":0,"thumb":"frames/80aa088577/f000140.jpg","thumb_time":87.5875},{"index":4,"start":94,"end":125.500375,"start_tc":"15:31:33:21","end_tc":"15:32:05:09","category":"music","kind":"music","audio":"music","motion":"static","light":"normal","audio_mix":{"mixed":0.06,"music":0.94},"faces":0,"thumb":"frames/80aa088577/f000180.jpg","thumb_time":112.612}],"warnings":["audio checks were made on the camera proxy's compressed audio; rerun with --audio-source original for exact figures"]},{"id":"da1d87487f","name":"C0002","source_file":"C0002.MP4","path":"/tmp/cards2/Wedding_A/A7RV_card/PRIVATE/M4ROOT/CLIP/C0002.MP4","rel_path":"Wedding_A/A7RV_card/PRIVATE/M4ROOT/CLIP/C0002.MP4","root":"/tmp/cards2","size":91161028,"mod_time":1797783387,"camera":"A7R V","camera_model":"ILCE-7RM5","serial":"5005678","container":"mov","video_codec":"h264 (Constrained Baseline)","width":1280,"height":720,"pix_fmt":"yuv420p","rate":{"num":60000,"den":1001},"fps":"59.94","high_rate":true,"gamma":"rec709","gamut":"rec709","duration":49.99995,"frames":2997,"start_tc":"15:31:00;02","end_tc":"15:31:50;01","tc_base":30,"drop_frame":true,"tc_source":"embedded","created":"2026-06-13T15:31:00-05:00","created_source":"sidecar","audio_streams":1,"audio_channels":2,"sidecar":"/tmp/cards2/Wedding_A/A7RV_card/PRIVATE/M4ROOT/CLIP/C0002M01.XML","day":"2026-06-13","event_id":"D1-E02","audio_qc":[{"channel":1,"peak_db":-7.4,"rms_db":-24,"floor_db":-36.9,"clip_runs":0,"hum_db":-5.8,"hum_hz":0,"rumble_pct":15.6,"dead":false},{"channel":2,"peak_db":-7.4,"rms_db":-24,"floor_db":-36.9,"clip_runs":0,"hum_db":-5.8,"hum_hz":0,"rumble_pct":15.6,"dead":false}],"segments":[{"index":1,"start":0,"end":38,"start_tc":"15:31:00;02","end_tc":"15:31:38;00","category":"music","kind":"music","audio":"music","motion":"subject-motion","light":"normal","audio_mix":{"mixed":0.03,"music":0.97},"faces":0,"flags":["high frame rate"],"thumb":"frames/da1d87487f/f000030.jpg","thumb_time":15.015},{"index":2,"start":38,"end":49.99995,"start_tc":"15:31:38;00","end_tc":"15:31:50;01","category":"speech","kind":"speech","audio":"speech","motion":"subject-motion","light":"normal","audio_mix":{"crowd":0.08,"speech":0.92},"faces":0,"flags":["high frame rate"],"thumb":"frames/da1d87487f/f000090.jpg","thumb_time":45.045}]},{"id":"43a8eb2e11","name":"C0003","source_file":"C0003.MP4","path":"/tmp/cards2/Wedding_A/A7RV_card/PRIVATE/M4ROOT/CLIP/C0003.MP4","rel_path":"Wedding_A/A7RV_card/PRIVATE/M4ROOT/CLIP/C0003.MP4","root":"/tmp/cards2","size":582920,"mod_time":1797783387,"camera":"A7R V","camera_model":"ILCE-7RM5","serial":"5005678","container":"mov","video_codec":"h264 (Constrained Baseline)","width":1280,"height":720,"pix_fmt":"yuv420p","rate":{"num":24000,"den":1001},"fps":"23.976","gamma":"rec709","gamut":"rec709","duration":3.003,"frames":72,"start_tc":"16:00:00:00","end_tc":"16:00:03:00","tc_base":24,"drop_frame":false,"tc_source":"embedded","created":"2026-06-13T16:00:00-05:00","created_source":"sidecar","audio_streams":1,"audio_channels":2,"sidecar":"/tmp/cards2/Wedding_A/A7RV_card/PRIVATE/M4ROOT/CLIP/C0003M01.XML","day":"2026-06-13","event_id":"D1-E03","audio_qc":[{"channel":1,"peak_db":-90.3,"rms_db":-120,"floor_db":-120,"clip_runs":0,"hum_db":0,"hum_hz":0,"rumble_pct":0,"dead":true},{"channel":2,"peak_db":-90.3,"rms_db":-120,"floor_db":-120,"clip_runs":0,"hum_db":0,"hum_hz":0,"rumble_pct":0,"dead":true}],"segments":[{"index":1,"start":0,"end":3.003,"start_tc":"16:00:00:00","end_tc":"16:00:03:00","category":"non-content","kind":"non-content","audio":"silent","motion":"static","light":"dark","audio_mix":{"silent":1},"faces":0,"flags":["black"],"thumb":"frames/43a8eb2e11/f000000.jpg","thumb_time":0}]},{"id":"14e0291cb7","name":"C0007","source_file":"C0007.MP4","path":"/tmp/cards2/Wedding_A/A1II_card/PRIVATE/M4ROOT/CLIP/C0007.MP4","rel_path":"Wedding_A/A1II_card/PRIVATE/M4ROOT/CLIP/C0007.MP4","root":"/tmp/cards2","size":11136603,"mod_time":1797783390,"camera":"A1 II","camera_model":"ILCE-1M2","serial":"1102222","container":"mov","video_codec":"h264 (Constrained Baseline)","width":1280,"height":720,"pix_fmt":"yuv420p","rate":{"num":24000,"den":1001},"fps":"23.976","capture_fps":119.88011988011988,"slow_motion":true,"gamma":"rec709","gamut":"rec709","duration":12.012,"frames":288,"start_tc":"17:15:00:00","end_tc":"17:15:12:00","tc_base":24,"drop_frame":false,"tc_source":"embedded","created":"2026-06-13T17:15:00-05:00","created_source":"sidecar","audio_streams":0,"audio_channels":0,"sidecar":"/tmp/cards2/Wedding_A/A1II_card/PRIVATE/M4ROOT/CLIP/C0007M01.XML","day":"2026-06-13","event_id":"D1-E04","segments":[{"index":1,"start":0,"end":12.012,"start_tc":"17:15:00:00","end_tc":"17:15:12:00","category":"slow-motion","kind":"slow-motion","audio":"none","motion":"subject-motion","light":"normal","faces":0,"thumb":"frames/14e0291cb7/f000010.jpg","thumb_time":5.005}]},{"id":"a430eea1a4","name":"C0011","source_file":"C0011.MP4","path":"/tmp/cards2/Wedding_A/copied_loose/C0011.MP4","rel_path":"Wedding_A/copied_loose/C0011.MP4","root":"/tmp/cards2","size":21462760,"mod_time":1797783391,"camera":"A1 II","camera_model":"ILCE-1M2","serial":"1102222","container":"mov","video_codec":"h264 (Constrained Baseline)","width":1280,"height":720,"pix_fmt":"yuv420p","rate":{"num":24000,"den":1001},"fps":"23.976","gamma":"rec709","gamut":"rec709","duration":12.012,"frames":288,"start_tc":"17:40:00:00","end_tc":"17:40:12:00","tc_base":24,"drop_frame":false,"tc_source":"embedded","created":"2026-06-13T17:40:00-05:00","created_source":"embedded metadata","audio_streams":1,"audio_channels":2,"day":"2026-06-13","event_id":"D1-E05","audio_qc":[{"channel":1,"peak_db":-9,"rms_db":-28.7,"floor_db":-30.3,"clip_runs":0,"hum_db":-0.9,"hum_hz":0,"rumble_pct":0.1,"dead":false},{"channel":2,"peak_db":-9,"rms_db":-28.7,"floor_db":-30.3,"clip_runs":0,"hum_db":-0.9,"hum_hz":0,"rumble_pct":0.1,"dead":false}],"segments":[{"index":1,"start":0,"end":12.012,"start_tc":"17:40:00:00","end_tc":"17:40:12:00","category":"crowd","kind":"crowd","audio":"crowd","motion":"camera-move","light":"bright","audio_mix":{"crowd":1},"faces":0,"thumb":"frames/a430eea1a4/f000010.jpg","thumb_time":5.005}]},{"id":"35f93f2773","name":"C0001","source_file":"C0001.MP4","path":"/tmp/cards2/Wedding_A/A7RIV_card/PRIVATE/M4ROOT/CLIP/C0001.MP4","rel_path":"Wedding_A/A7RIV_card/PRIVATE/M4ROOT/CLIP/C0001.MP4","root":"/tmp/cards2","size":27869047,"mod_time":1797783390,"camera":"A7R IV","camera_model":"ILCE-7RM4","serial":"4409999","container":"mov","video_codec":"h264 (Constrained Baseline)","width":1280,"height":720,"pix_fmt":"yuv420p","rate":{"num":24000,"den":1001},"fps":"23.976","gamma":"rec709","gamut":"rec709","duration":53.5535,"frames":1284,"start_tc":"19:42:07:00","end_tc":"19:43:00:12","tc_base":24,"drop_frame":false,"tc_source":"embedded","created":"2026-06-13T19:42:07-05:00","created_source":"sidecar","audio_streams":1,"audio_channels":2,"sidecar":"/tmp/cards2/Wedding_A/A7RIV_card/PRIVATE/M4ROOT/CLIP/C0001M01.XML","day":"2026-06-13","event_id":"D1-E06","audio_qc":[{"channel":1,"peak_db":-7.4,"rms_db":-23.9,"floor_db":-40,"clip_runs":0,"hum_db":-5.2,"hum_hz":0,"rumble_pct":39.9,"dead":false},{"channel":2,"peak_db":-7.4,"rms_db":-23.9,"floor_db":-40,"clip_runs":0,"hum_db":-5.2,"hum_hz":0,"rumble_pct":39.9,"dead":false}],"segments":[{"index":1,"start":0,"end":18.768749999999997,"start_tc":"19:42:07:00","end_tc":"19:42:25:18","category":"speech","kind":"speech","audio":"speech","motion":"static","light":"normal","audio_mix":{"mixed":0.16,"speech":0.84},"faces":0,"thumb":"frames/35f93f2773/f000020.jpg","thumb_time":10.01},{"index":2,"start":18.768749999999997,"end":53.5535,"start_tc":"19:42:25:18","end_tc":"19:43:00:12","category":"music","kind":"music","audio":"music","motion":"subject-motion","light":"dark","audio_mix":{"mixed":0.03,"music":0.97},"faces":0,"thumb":"frames/35f93f2773/f000070.jpg","thumb_time":35.035}]}],"events":[{"id":"D1-E01","day":"2026-06-13","start":"2026-06-13T14:05:10-05:00","end":"2026-06-13T14:05:31.980292-05:00","label":"D1-E01 14:05–14:05","summary":"b-roll 100%","clip_ids":["be203823df"],"cameras":["A7R V"],"duration":21.980292},{"id":"D1-E02","day":"2026-06-13","start":"2026-06-13T15:30:00-05:00","end":"2026-06-13T15:32:05.500375-05:00","label":"D1-E02 15:30–15:32","summary":"music 61%, speech 32%","clip_ids":["80aa088577","da1d87487f"],"cameras":["A7R V","FX6"],"duration":175.500325},{"id":"D1-E03","day":"2026-06-13","start":"2026-06-13T16:00:00-05:00","end":"2026-06-13T16:00:03.003-05:00","label":"D1-E03 16:00–16:00","summary":"non-content 100%","clip_ids":["43a8eb2e11"],"cameras":["A7R V"],"duration":3.003},{"id":"D1-E04","day":"2026-06-13","start":"2026-06-13T17:15:00-05:00","end":"2026-06-13T17:15:12.012-05:00","label":"D1-E04 17:15–17:15","summary":"slow-motion 100%","clip_ids":["14e0291cb7"],"cameras":["A1 II"],"duration":12.012},{"id":"D1-E05","day":"2026-06-13","start":"2026-06-13T17:40:00-05:00","end":"2026-06-13T17:40:12.012-05:00","label":"D1-E05 17:40–17:40","summary":"crowd 100%","clip_ids":["a430eea1a4"],"cameras":["A1 II"],"duration":12.012},{"id":"D1-E06","day":"2026-06-13","start":"2026-06-13T19:42:07-05:00","end":"2026-06-13T19:43:00.5535-05:00","label":"D1-E06 19:42–19:43","summary":"music 65%, speech 35%","clip_ids":["35f93f2773"],"cameras":["A7R IV"],"duration":53.5535}],"export":{"avid_format":"1080","crlf":false,"id_column":"Source File","id_value":"file"}}</script>
+<script>
+"use strict";
+const IDX = JSON.parse(document.getElementById("data").textContent);
+const OPT = IDX.export || {};
+const events = new Map((IDX.events || []).map(e => [e.id, e]));
+const shots = [];
+for (const c of IDX.clips || []) {
+  const base = Date.parse(c.created);
+  for (const s of c.segments || []) shots.push({c, s, at: base + s.start * 1000, key: c.id + "/" + s.index});
+}
+shots.sort((a, b) => a.at - b.at || a.c.name.localeCompare(b.c.name) || a.s.index - b.s.index);
+
+const PALETTE = {
+  "speech":"#8fd694", "music":"#e39cf0", "crowd":"#f2d675", "b-roll":"#7fd3e6", "slow-motion":"#8fb0ff", "non-content":"#8a8f98",
+  "establishing":"#7fd3e6", "details":"#9be3d0", "getting-ready":"#a9d8f5", "guests-arriving":"#b7e0c0", "first-look":"#8fb0ff",
+  "processional":"#8fd694", "ceremony":"#6fcf7c", "kiss-recessional":"#a8e06a", "portraits-couple":"#9aa9ff", "portraits-group":"#b3a4f5",
+  "cocktail-hour":"#f2d675", "reception-entrance":"#f5c16c", "speeches-toasts":"#f0b15a", "dinner":"#e8cf9a", "first-dance":"#e39cf0",
+  "parent-dances":"#d8a3e8", "cake-cutting":"#f7b8c8", "dancing":"#f08fd0", "bouquet-garter":"#f5a6a6", "send-off":"#ffd27a",
+  "interview":"#9ad0c2", "unusable":"#8a8f98", "other":"#c5c9d0"
+};
+function colour(cat) {
+  if (PALETTE[cat]) return PALETTE[cat];
+  let h = 0; for (const ch of cat) h = (h * 31 + ch.charCodeAt(0)) % 360;
+  return `hsl(${h} 60% 72%)`;
+}
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+function dur(sec) {
+  sec = Math.round(sec); const m = Math.floor(sec / 60), s = sec % 60;
+  return m ? `${m}m ${String(s).padStart(2, "0")}s` : `${s}s`;
+}
+function clock(ms) { const d = new Date(ms); return isNaN(d) ? "" : d.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit", second:"2-digit"}); }
+
+const filters = [
+  ["f-day", "All days", x => x.c.day],
+  ["f-event", "All events", x => x.c.event_id, id => (events.get(id) || {}).label || id],
+  ["f-cam", "All cameras", x => x.c.camera],
+  ["f-cat", "All categories", x => x.s.category],
+  ["f-audio", "Any sound", x => x.s.audio],
+  ["f-scale", "Any scale", x => x.s.scale],
+  ["f-motion", "Any motion", x => x.s.motion],
+  ["f-light", "Any light", x => x.s.light],
+];
+for (const [id, all, get, label] of filters) {
+  const counts = new Map();
+  for (const x of shots) { const v = get(x); if (v) counts.set(v, (counts.get(v) || 0) + 1); }
+  const keys = [...counts.keys()].sort();
+  $(id).innerHTML = `<option value="">${esc(all)}</option>` +
+    keys.map(k => `<option value="${esc(k)}">${esc(label ? label(k) : k)} (${counts.get(k)})</option>`).join("");
+  $(id).addEventListener("change", render);
+}
+$("q").addEventListener("input", render);
+$("groupby").addEventListener("change", render);
+$("reset").addEventListener("click", () => { for (const [id] of filters) $(id).value = ""; $("q").value = ""; render(); });
+
+const picked = new Map();
+function haystack(x) {
+  return [x.c.name, x.c.source_file, x.c.camera, x.s.category, x.s.kind, x.s.beat, x.s.description, (x.s.keywords || []).join(" "),
+          (x.s.flags || []).join(" "), x.s.audio, x.s.scale, x.s.people, x.s.setting, x.s.start_tc].join(" ").toLowerCase();
+}
+function visible() {
+  const words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
+  return shots.filter(x => {
+    for (const [id, , get] of filters) { const v = $(id).value; if (v && get(x) !== v) return false; }
+    if (words.length) { const h = haystack(x); for (const w of words) if (!h.includes(w)) return false; }
+    return true;
+  });
+}
+function card(x) {
+  const {c, s} = x;
+  const facts = [s.scale, s.people && s.people !== "none" ? s.people + (s.people === "group" ? "" : s.people === "one" ? " person" : " people") : "",
+                 s.setting, s.audio ? "sound: " + s.audio : "", s.motion, s.light].filter(Boolean).join(" · ");
+  const img = s.thumb ? `<img loading="lazy" src="${esc(s.thumb)}" alt="">` : `<div class="noimg"></div>`;
+  const kw = (s.keywords || []).length ? `<div class="meta">${esc(s.keywords.join(", "))}</div>` : "";
+  const flags = (s.flags || []).length ? `<div class="meta flag">${esc(s.flags.join(", "))}</div>` : "";
+  return `<div class="card${picked.has(x.key) ? " picked" : ""}" data-key="${esc(x.key)}">
+    ${img}<button class="star" title="Pick this shot">★</button>
+    <div class="body">
+      <span class="badge" style="background:${colour(s.category)}">${esc(s.category)}</span>
+      <div class="name">${esc(c.name)} <span class="meta">#${s.index} · ${esc(c.camera)}</span></div>
+      <div class="tc" title="Click to copy clip name and timecode">${esc(s.start_tc)} – ${esc(s.end_tc)} <span class="meta">${dur(s.end - s.start)} · ${clock(x.at)}</span></div>
+      ${s.description ? `<div class="desc">${esc(s.description)}</div>` : ""}
+      <div class="meta">${esc(facts)}</div>${kw}${flags}
+    </div></div>`;
+}
+function render() {
+  const list = visible();
+  const mode = $("groupby").value;
+  const groups = new Map();
+  for (const x of list) {
+    const k = mode === "event" ? x.c.event_id : mode === "cat" ? x.s.category : x.c.id;
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(x);
+  }
+  let keys = [...groups.keys()];
+  if (mode === "cat") keys.sort();
+  let html = "";
+  for (const k of keys) {
+    const g = groups.get(k);
+    let title = k, sub = "";
+    if (mode === "event") {
+      const e = events.get(k) || {};
+      title = (e.day ? e.day + "  " : "") + (e.label || k);
+      sub = [(e.cameras || []).join(", "), e.summary].filter(Boolean).join(" · ");
+    } else if (mode === "clip") {
+      const c = g[0].c;
+      title = c.name;
+      sub = [c.camera, c.start_tc, c.fps + " fps", c.rel_path].join(" · ");
+    }
+    const total = g.reduce((a, x) => a + x.s.end - x.s.start, 0);
+    html += `<div class="group"><h2>${esc(title)}</h2><span>${g.length} shots · ${dur(total)}${sub ? " · " + esc(sub) : ""}</span></div><div class="grid">${g.map(card).join("")}</div>`;
+  }
+  $("main").innerHTML = html || "<p>No shots match.</p>";
+  const total = list.reduce((a, x) => a + x.s.end - x.s.start, 0);
+  $("stats").textContent = `${list.length} of ${shots.length} shots · ${dur(total)} · ${(IDX.clips || []).length} clips` + (IDX.vision ? ` · labelled by ${IDX.vision}` : " · signal-based labels");
+}
+const byKey = new Map(shots.map(x => [x.key, x]));
+$("main").addEventListener("click", ev => {
+  const el = ev.target.closest(".card"); if (!el) return;
+  const x = byKey.get(el.dataset.key);
+  if (ev.target.closest(".star")) {
+    if (picked.has(x.key)) picked.delete(x.key); else picked.set(x.key, x);
+    el.classList.toggle("picked"); showPicks(); return;
+  }
+  if (ev.target.closest(".tc")) {
+    const text = `${x.c.name}\t${x.s.start_tc}\t${x.s.end_tc}`;
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => toast("Copied " + x.c.name + " " + x.s.start_tc), () => toast(text));
+  }
+});
+function showPicks() {
+  const n = picked.size, total = [...picked.values()].reduce((a, x) => a + x.s.end - x.s.start, 0);
+  $("picks").textContent = n ? `${n} shots picked · ${dur(total)}` : "No shots picked. Star shots to build a selects list.";
+}
+$("clear").addEventListener("click", () => { picked.clear(); showPicks(); render(); });
+function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 1600); }
+function ascii(s, limit) { return String(s ?? "").replace(/[\t\r\n]+/g, " ").replace(/[\u2013\u2014]/g, "-").replace(/[^\x20-\x7e]/g, "").trim().slice(0, limit || 250); }
+function tracks(c) { let t = "V"; for (let i = 1; i <= Math.min(c.audio_channels || 0, 16); i++) t += "A" + i; return t; }
+function save(name, text) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], {type: "text/plain"}));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+}
+function buildALE(list, fps) {
+  const eol = OPT.crlf ? "\r\n" : "\n";
+  const idCol = OPT.id_column || "Source File";
+  const idOf = c => OPT.id_value === "stem" ? c.name : OPT.id_value === "path" ? c.path : c.source_file;
+  const cols = ["Name", "Tracks", "Start", "End", idCol, "Shot Category", "Shot Scale", "People", "Sound", "Keywords", "Event", "Cam", "Pick Order", "Comments"];
+  let out = ["Heading", "FIELD_DELIM\tTABS", "VIDEO_FORMAT\t" + (OPT.avid_format || "1080"), "AUDIO_FORMAT\t48khz", "FPS\t" + fps, "", "Column", cols.join("\t"), "", "Data"];
+  list.forEach((x, i) => {
+    const {c, s} = x, n = String(i + 1).padStart(3, "0");
+    out.push([ascii(`${n} ${c.name}.${String(s.index).padStart(2, "0")} ${s.category}`, 120), tracks(c), s.start_tc, s.end_tc, ascii(idOf(c)),
+      ascii(s.category), ascii(s.scale), ascii(s.people), ascii(s.audio), ascii((s.keywords || []).join(", ")),
+      ascii((events.get(c.event_id) || {}).label), ascii(c.camera), n, ascii(s.description)].join("\t"));
+  });
+  return out.join(eol) + eol;
+}
+$("dl-ale").addEventListener("click", () => {
+  if (!picked.size) return toast("Star some shots first");
+  const byFps = new Map();
+  for (const x of picked.values()) { if (!byFps.has(x.c.fps)) byFps.set(x.c.fps, []); byFps.get(x.c.fps).push(x); }
+  for (const [fps, list] of byFps) save(`picks_${fps}fps.ale`, buildALE(list, fps));
+  if (byFps.size > 1) toast("One ALE per frame rate was saved");
+});
+$("dl-txt").addEventListener("click", () => {
+  if (!picked.size) return toast("Star some shots first");
+  const lines = ["order\tclip\tsource file\tstart\tend\tduration\tcategory\tcamera\tdescription"];
+  [...picked.values()].forEach((x, i) => lines.push([i + 1, x.c.name, x.c.source_file, x.s.start_tc, x.s.end_tc, dur(x.s.end - x.s.start), x.s.category, x.c.camera, ascii(x.s.description)].join("\t")));
+  save("picks.txt", lines.join("\n") + "\n");
+});
+render();
+</script>
+</body>
+</html>

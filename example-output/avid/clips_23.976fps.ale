@@ -1,0 +1,16 @@
+Heading
+FIELD_DELIM	TABS
+VIDEO_FORMAT	1080
+AUDIO_FORMAT	48khz
+FPS	23.976
+
+Column
+Name	Tracks	Start	End	Source File	Shot Category	Shot Kind	Story Beat	Shot Scale	People	Setting	Sound	Motion	Light	Keywords	Event	Clock Time	Cam	Capture FPS	Gamma	Audio QC	Flags	Comments
+
+Data
+C0001	VA1A2	14:05:10:00	14:05:31:23	C0001.MP4	b-roll	b-roll					silent	subject-motion	bright		D1-E01 14:05-14:05	2026-06-13 14:05:10	A7R V		s-log3-cine			
+A001C001_260613AB	VA1A2A3A4	15:30:00:00	15:32:05:09	A001C001_260613AB.MXF	music	music 55%, speech 36%, crowd 9%					music 55%, speech 36%, crowd 9%	static	normal		D1-E02 15:30-15:32	2026-06-13 15:30:00	FX6		s-cinetone			4 shots.
+C0003	VA1A2	16:00:00:00	16:00:03:00	C0003.MP4	non-content	non-content					silent	static	dark		D1-E03 16:00-16:00	2026-06-13 16:00:00	A7R V		rec709		black	
+C0007	V	17:15:00:00	17:15:12:00	C0007.MP4	slow-motion	slow-motion					none	subject-motion	normal		D1-E04 17:15-17:15	2026-06-13 17:15:00	A1 II	119.88	rec709			
+C0011	VA1A2	17:40:00:00	17:40:12:00	C0011.MP4	crowd	crowd					crowd	camera-move	bright		D1-E05 17:40-17:40	2026-06-13 17:40:00	A1 II		rec709			
+C0001	VA1A2	19:42:07:00	19:43:00:12	C0001.MP4	music	music 65%, speech 35%					music 65%, speech 35%	subject-motion 65%, static 35%	dark		D1-E06 19:42-19:43	2026-06-13 19:42:07	A7R IV		rec709			2 shots.

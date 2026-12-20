@@ -1,0 +1,4 @@
+shotindex	15:30:00:00	V1	magenta	music | sound: music | static	1		magenta
+shotindex	15:30:37:23	V1	green	speech | sound: speech | static	1		green
+shotindex	15:31:22:22	V1	yellow	crowd | sound: crowd | static	1		yellow
+shotindex	15:31:33:21	V1	magenta	music | sound: music | static	1		magenta

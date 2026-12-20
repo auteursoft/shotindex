@@ -1,0 +1,1 @@
+shotindex	17:15:00:00	V1	blue	slow-motion | sound: none | subject-motion	1		blue

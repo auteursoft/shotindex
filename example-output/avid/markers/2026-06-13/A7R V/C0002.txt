@@ -1,0 +1,2 @@
+shotindex	15:31:00;02	V1	magenta	music | sound: music | subject-motion	1		magenta
+shotindex	15:31:38;00	V1	green	speech | sound: speech | subject-motion	1		green
